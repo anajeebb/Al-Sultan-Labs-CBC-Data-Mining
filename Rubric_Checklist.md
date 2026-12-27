@@ -1,16 +1,16 @@
 # Rubric evidence and verification
 
-**CBC Reporting Oversight and Abnormal Result Pattern Analysis at Al Sultan Labs**  
+**CBC Reporting Oversight and Abnormal Result Pattern Analysis at Al Sultan Labs**
 Abdallah Najeeb • University of Petra • 27 December 2026
 
-The supplied University of Petra evaluation rubric has five criteria worth up to 10 points each. The mapping below identifies evidence for review. It does not predict a grade. Page references use the fixed PDF edition.
+The University of Petra rubric assigns up to 10 points to each of five criteria. Page references below follow the [52-page report](CBC_Report.pdf). The [executed notebook](Al_Sultan_Labs_Graduation_Project.ipynb) contains the calculations and outputs.
 
 | Criterion | Rubric pages | Evidence in the submission | Check performed |
 |---|---:|---|---|
 | Data acquiring and preprocessing | 1–2 | Report pp. 5–17, notebook §§1–3, Evidence/Cohort.csv, slides 2 and 10 | Source hashes, real local provenance, encodings, 15-field dictionary, repeat keys, sampling order and visit exclusions documented. Independent draw reproduces 38,211 rows and 1,736 visits. |
 | EDA insights | 2 | Report pp. 18–23 and 50, notebook §§3–5, Evidence/Burden.csv, Frequency.csv and Correlations.csv, slides 3–5 and 10, Power BI Patterns and Review | Distinguishes empty panels from zero flags and percentages from counts. Connects 954 visits with three or more flags to the case for grouped display. |
 | ML models, building and testing results | 3 | Report pp. 24–44, notebook §§5–8, slides 4–9, Power BI Classification, Evidence/Rules.csv, CompletePanels.csv, Models.csv, Folds.csv, Coefficients.csv and Reduced.csv | Recomputed 17 rules by independent set intersections. All 15 fold records report zero shared PIDs. Pooled matrices reconcile to 1,710 visits. Includes the baseline, precision, recall, balanced accuracy, sensitivity tests and an uncertainty interval. |
-| Documentation | 3–4 | Official-template DOCX, PDF, single executed notebook, README, requirements, verification script, PBIP builder and .gitignore | All 13 official section headings and the corrected sole author are present. Reproduction steps and restricted-source links supplied. GitHub publication is pending owner approval. |
+| Documentation | 3–4 | Official-template DOCX, PDF, single executed notebook, README, requirements, verification script, PBIP builder and .gitignore | The report follows the 13 official headings. The [README](README.md) documents reproduction, access restrictions and links to evidence. |
 | Presentation | 4–5 | CBC_Defense.pptx, CBC.pbix and PowerBI_Preview.pdf | 12 slides with notes and two editable charts. Three report pages connect rule strength, model disagreements and review workloads to supervisor decisions. The preview is an independent summary from the same aggregate tables. |
 
 ## Evidence by project objective
@@ -24,20 +24,21 @@ The supplied University of Petra evaluation rubric has five criteria worth up to
 
 ## Report length and navigation
 
-The professor requested a minimum of 40 pages. The PDF contains 52 pages, including 46 pages of main text (pp. 5–50). The count of 46 excludes the cover, contents, abstract, acknowledgment and references. Pages 24–44 cover association mining, classification and sensitivity analyses. The contents pages link to all 49 sections that follow.
+The report contains 46 pages of main text (pp. 5–50), exceeding the 40-page minimum even when the preliminary pages and references are excluded. Pages 24–44 cover association mining, classification and sensitivity analyses.
+
+## Independent checks for the examiner
+
+| Question | How to verify the result |
+|---|---|
+| Why does reversing a rule change its confidence? | Pages 24 and 28 and [Rules.csv](Evidence/Rules.csv) show 240 joint visits. Dividing by 256 gives 93.75% for low Hb → low PCV. Dividing by 262 gives 91.60% in reverse. |
+| Were patients held out consistently? | The Overlap column in [Folds.csv](Evidence/Folds.csv) is zero for every model and fold. This check depends on the consistency of recorded identifiers. |
+| Why does ordinary accuracy favor the baseline more than recall does? | Page 36 and [Models.csv](Evidence/Models.csv) show that the baseline correctly classifies 1,460 of 1,710 visits while missing all 250 low flags. |
+| What would a supervisor investigate first? | [Review.csv](Evidence/Review.csv) and page 50 distinguish nine repeated MCV cases, 27 other visits with unavailable results and two missing common measurements. These are candidates for verification. |
 
 ## Verification scope
 
-- Source checks used the supplied local CSV files. The original rubric and template are available locally as `../References/grades rubric.pdf` and `../References/Documentation Template.docx`.
-- The cumulative notebook was executed in a local Python Jupyter kernel. The nine code cells have sequential execution numbers, actual outputs and no error outputs. No row-level observations are printed.
-- The project owner confirmed the corrected Power BI refresh and saved the PBIX. Archive checks verify its embedded DataModel, the three named pages, updated field references and 18 visual containers. This verifies the package structure. It does not test every possible interaction.
-- The PDF and slides were checked visually. Word pagination can depend on local fonts and printer settings. Use the PDF for fixed page references.
-- The five official assessment areas have local evidence. The rubric's repository requirement is only partly complete until authorized publication. No repository template was included in the supplied folder. No public data links, GitHub push or reviewer invitations were created. Restricted source records remain separate.
-
-## Suggested professor walkthrough
-
-1. Open page 50 for the 38 visits and the recommended first action.
-2. Go to pages 24 and 28 and explain why 240 joint visits yield 93.75% confidence in one direction and 91.60% in the other.
-3. On page 36, show why the majority baseline's 85.38% accuracy conceals zero recall. Use pages 40–44 to explain the tradeoff between the two fitted models.
-4. Demonstrate the three Power BI tabs. Keep the private queue closed unless the lab has authorized the audience to see visit codes.
-
+- The [verification log](Evidence/Verification.txt) records checks against the restricted local exports. The public aggregate tables support the calculations above without access to patient records.
+- The notebook contains nine executed code cells with sequential execution numbers. The published outputs summarize groups and exclude individual observations.
+- The [Power BI report](CBC.pbix) contains three pages and 18 visual containers. Its four embedded queries match the [semantic model](PowerBI/CBC.SemanticModel/model.bim). Structural checks do not establish the behavior of every interactive filter.
+- The [defense slides](CBC_Defense.pptx) include explanatory notes. The [dashboard preview](PowerBI_Preview.pdf) presents the same aggregate findings in a static format.
+- The [repository](https://github.com/anajeebb/Al-Sultan-Labs-CBC-Data-Mining) contains the original analysis and reporting files. The supplied materials included a Word report template. A separate GitHub template was unavailable for comparison.

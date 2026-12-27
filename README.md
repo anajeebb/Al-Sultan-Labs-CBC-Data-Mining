@@ -4,6 +4,19 @@
 
 This project reconstructs visits from parameter-level CBC exports. It identifies high and low flags that recur together, evaluates whether other measurements reproduce an existing low-hemoglobin flag and separates reporting exceptions for authorized review. The model is a retrospective classification experiment. It has no diagnostic or automatic correction role.
 
+## Guide for academic review
+
+[Final report](CBC_Report.pdf) · [Executed notebook](Al_Sultan_Labs_Graduation_Project.ipynb) · [Defense slides](CBC_Defense.pptx) · [Dashboard preview](PowerBI_Preview.pdf) · [Rubric evidence](Rubric_Checklist.md)
+
+The main findings and recommendations are on page 50 of the report. The following checks use the published aggregate tables and require no access to patient records.
+
+| Review question | Report pages | Evidence |
+|---|---|---|
+| How were whole visits selected? | 8–10 | [Cohort by export](Evidence/Cohort.csv) |
+| Which flags recur together? | 24–31 | [All 17 rules](Evidence/Rules.csv) and [complete panels](Evidence/CompletePanels.csv) |
+| How did the classifiers perform on held-out patients? | 32–44 | [Fold results](Evidence/Folds.csv), [confusion matrices](Evidence/Models.csv) and [reduced inputs](Evidence/Reduced.csv) |
+| Which records warrant manual review? | 15 and 47–50 | [Exception counts](Evidence/Review.csv) and [Power BI preview](PowerBI_Preview.pdf) |
+
 ## Results at a glance
 
 The sample contains **1,736 visits**, 38,211 rows and 1,691 recorded patient IDs. The analysis used all rows belonging to each chosen visit. A total of 38,039 results were usable after exclusions at the parameter level.
@@ -20,63 +33,53 @@ The sample contains **1,736 visits**, 38,211 rows and 1,691 recorded patient IDs
 
 The baseline makes no positive calls. Its precision is recorded as zero in the numeric export. The estimates apply only to the selected cohort. The records do not establish trends, cross-site differences, future outcomes or independent clinical validity.
 
-## Local project map
+## Project files
 
-The repository boundary is the **Submission** directory. Keep the restricted **References** directory outside the repository, as its sibling. The local package has more files than a public checkout.
+The [Word report](CBC_Report.docx) contains the same analysis as the 52-page [PDF report](CBC_Report.pdf). The PDF fixes the page numbering used in this guide. The [defense deck](CBC_Defense.pptx) includes explanatory notes and sources.
 
-| File or directory | Use |
-|---|---|
-| [Al_Sultan_Labs_Graduation_Project.ipynb](Al_Sultan_Labs_Graduation_Project.ipynb) | Single executed notebook for the entire analysis |
-| CBC_Report.docx and CBC_Report.pdf | Official-template report and 52-page PDF with 46 pages of main text (pp. 5–50) |
-| CBC_Defense.pptx | Twelve-slide defense with presenter notes |
-| CBC.pbix | Refreshed three-page Power BI Desktop report |
-| PowerBI/CBC.pbip | Editable project with relative report and model folders |
-| PowerBI_Preview.pdf | Three-page static summary derived from the same aggregates |
-| Evidence/ | Aggregate cohort, rule, EDA, validation and sensitivity tables |
-| Private/ReviewQueue.csv | Restricted visit-code list for authorized staff only |
-| [build_powerbi.py](build_powerbi.py) | Rebuilds the aggregate PBIP definitions |
-| [verify_submission.py](verify_submission.py) | Independently checks source selections, results and local file contents |
-| [Rubric_Checklist.md](Rubric_Checklist.md) | Evidence for the five official criteria and outstanding publication approval |
+The [saved Power BI report](CBC.pbix) supports interactive review in Power BI Desktop. The [editable project](PowerBI/CBC.pbip) requires the full PowerBI directory. The [preview](PowerBI_Preview.pdf) summarizes the same aggregate tables for readers without Power BI Desktop.
 
-## Reproduce the analysis in VS Code
+## Reproduction with authorized access
 
-1. Use an authorized copy of the two unchanged files. Keep the names `../References/cbc -- 2025.csv` and `../References/cbc -- 2026.csv` relative to Submission. The notebook checks SHA-256 before it selects any visit. A changed export requires a fresh audit.
-2. Open **Submission** in VS Code with the Python and Jupyter extensions. The verified environment used Windows and Python 3.14.5. In a PowerShell terminal in this directory, run the following commands with Python 3.14 on PATH.
+The public [notebook](Al_Sultan_Labs_Graduation_Project.ipynb) includes the executed results. Reproduction from source requires the two restricted exports. The original environment used Windows, Python 3.14.5, VS Code and the Python and Jupyter extensions.
+
+1. In a separate working copy, use the folder name `Submission` and place the authorized files at `../References/cbc -- 2025.csv` and `../References/cbc -- 2026.csv` relative to it. The notebook verifies both SHA-256 digests before sampling.
+2. From that checkout, create the environment using [requirements.txt](requirements.txt).
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-3. Select the .venv kernel in the notebook, restart the kernel, and choose **Run All**. The notebook writes only local tables to Evidence and Private. Preserve the executed copy when saving.
-4. Close the PBIP before rebuilding. The builder replaces the generated report definitions. Preserve any manual edits separately first. Run the following from Submission.
+3. Select the virtual environment as the notebook kernel and choose **Restart Kernel and Run All Cells**. The notebook generates aggregate tables in Evidence and a restricted visit-level queue in Private. The queue stays in the authorized local environment.
+4. The [Power BI builder](build_powerbi.py) regenerates the report definitions from the aggregate tables. Run it with the editable project closed, in the working copy only. The [verification script](verify_submission.py) also requires the supplied report files, the local queue and the university template at `../References/Documentation Template.docx`.
 
 ```powershell
 .\.venv\Scripts\python.exe build_powerbi.py
 .\.venv\Scripts\python.exe verify_submission.py
 ```
 
-The verifier requires the complete local submission and authorized extracts, including the Word template as `../References/Documentation Template.docx`. The analysis itself requires only the two CBC files. A restricted review copy without source files is for inspection, not re-execution.
+The [verification log](Evidence/Verification.txt) records the checks performed in the authorized environment.
 
 ## Analytical decisions
 
-- Read the first export as UTF-8 with BOM and the second as Windows-1252. Retain literal N/A and text identifiers. Sort distinct 2025 visit codes as strings and sample 887 without replacement using pandas random_state=42. Append all 849 visits from the second file. This removes 4,040 visits and 88,991 rows from the first export before analysis.
-- Exclude all rows for ambiguous repeated visit–parameter keys from analytical pivots. No numeric extraction from comments or imputation. Absent keys are screened only among parameters present in at least 99% of visits.
-- Count usable H/L flags once per visit. Retain all baskets including empty ones. Compare with complete common panels. The thresholds select patterns for review and do not test significance.
-- Classify L versus N/H for Hb. Use RBC, MCV, RDW, WBC and platelets only. Exclude direct Hb proxies MCH and MCHC, PCV, flags, reference fields, identifiers and demographics. The reduced experiment removes RBC and MCV on the same folds.
-- Fit scaling only on each logistic training fold. Use balanced class weights for both fitted models. Hold out whole PID groups across both exports. Exact PID matching cannot detect changed identifiers. Resample PID groups 2,000 times to estimate the interval for the paired score difference.
+- **Selection.** The notebook reads the 2025 export as UTF-8 with BOM and the 2026 export as Windows-1252. It retains identifiers as text and preserves literal N/A values. Sorting distinct 2025 visit codes before sampling 887 visits without replacement with seed 42 makes the selection reproducible. All 849 visits from the second export enter the cohort. The sampling step excludes 4,040 visits and 88,991 rows from 2025.
+- **Quality.** Both rows of an ambiguous repeated key are excluded from calculations. The analysis neither extracts numbers from comments nor imputes missing measurements. The missing-field check covers parameters present in at least 99% of visits.
+- **Association rules.** Each high or low flag counts once per visit. The primary analysis includes empty baskets. A sensitivity check uses complete panels. The thresholds are exploratory.
+- **Classification.** The target distinguishes recorded low Hb from normal or high Hb. The five inputs are RBC, MCV, RDW, WBC and platelets. The reduced model omits RBC and MCV while preserving the folds.
+- **Validation.** Each exact patient identifier belongs to a single test fold across both exports. The logistic pipeline estimates scaling parameters on the training fold. Both fitted models use balanced class weights. The paired interval uses 2,000 resamples of patient groups. Changed identifiers could limit the effectiveness of grouping.
 
-## Use the report
+## Reading the dashboard
 
-Open **CBC.pbix** for the saved results. For the editable project, open **PowerBI/CBC.pbip** and choose **Home → Refresh**. The four Power Query tables contain only aggregate values. A Desktop refresh reloads that snapshot. A change to the inputs requires the notebook and builder to run again, then a new Desktop refresh and Save As. Neither the script nor the PBIX automatically updates the written report, slides or static preview.
+1. **Patterns** ranks the rules by lift. Selecting a rule reveals its joint count and the two individual flag counts. Base A is the denominator for confidence in the displayed direction.
+2. **Classification** compares recovered and missed low flags. The table pools predictions from all five held-out folds.
+3. **Review** separates mutually exclusive exception groups from the overall distribution of abnormal flags. It contains no visit identifiers.
 
-1. **Patterns** ranks the rules by lift. Select a bar to inspect its counts. Base A and Base B are the visit counts for the first and second flags.
-2. **Classification** shows low flags recovered and missed. The table provides pooled out-of-fold metrics and error counts.
-3. **Review** separates mutually exclusive exception groups from the full distribution of abnormal flags. Only authorized staff should open the separate review CSV. Import VisitCode as text to avoid spreadsheet rounding.
+Refreshing the editable Power BI project reloads four embedded aggregate tables. It does not retrieve new laboratory records. The written report, slides and preview describe the original analysis.
 
-## Confidentiality and publication
+## Data access
 
-Never commit References, Private, raw or visit-level extracts, patient identifiers, cached models, credentials, or source documents with embedded records. Use the Submission folder as the repository root. The allowlist in .gitignore excludes all files except the reviewed notebook, scripts and project documentation needed for reproduction. Recheck outputs before staging a rerun. Keep the presentation, report, PBIX, aggregate evidence and review archive local until sharing scope is approved. No data redistribution license is granted. Publication and reviewer invitations require the project owner's explicit approval.
+The repository includes aggregate evidence and the executed analysis. The raw exports, visit-level review queue, internal course materials and local template are excluded. Local source links in the report resolve only in the authorized project environment. Publication of the analysis grants no right to redistribute the underlying records.
 
 ## Sources
 
@@ -85,4 +88,3 @@ Never commit References, Private, raw or visit-level extracts, patient identifie
 - [Sarma, Red Cell Indices, Clinical Methods, chapter 152](https://www.ncbi.nlm.nih.gov/books/NBK260/)
 - [Scikit-learn grouped validation](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html), [model evaluation](https://scikit-learn.org/stable/modules/model_evaluation.html) and [data leakage guidance](https://scikit-learn.org/stable/common_pitfalls.html)
 - [Microsoft Learn, Power BI Desktop projects](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview)
-
