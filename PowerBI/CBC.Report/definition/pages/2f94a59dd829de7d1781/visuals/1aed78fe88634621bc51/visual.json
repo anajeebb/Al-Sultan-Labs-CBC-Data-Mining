@@ -1,0 +1,167 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "1aed78fe88634621bc51",
+  "position": {
+    "x": 570,
+    "y": 135,
+    "width": 687,
+    "height": 505,
+    "z": 5,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Patterns"
+                    }
+                  },
+                  "Property": "Rule"
+                }
+              },
+              "queryRef": "Patterns.Rule",
+              "nativeQueryRef": "Rule"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Patterns"
+                    }
+                  },
+                  "Property": "Joint"
+                }
+              },
+              "queryRef": "Patterns.Joint",
+              "nativeQueryRef": "Joint"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Patterns"
+                    }
+                  },
+                  "Property": "Base A"
+                }
+              },
+              "queryRef": "Patterns.Base A",
+              "nativeQueryRef": "Base A"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Patterns"
+                    }
+                  },
+                  "Property": "Base B"
+                }
+              },
+              "queryRef": "Patterns.Base B",
+              "nativeQueryRef": "Base B"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Patterns"
+                    }
+                  },
+                  "Property": "Support"
+                }
+              },
+              "queryRef": "Patterns.Support",
+              "nativeQueryRef": "Support"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Patterns"
+                    }
+                  },
+                  "Property": "Confidence"
+                }
+              },
+              "queryRef": "Patterns.Confidence",
+              "nativeQueryRef": "Confidence"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Patterns"
+                    }
+                  },
+                  "Property": "Lift"
+                }
+              },
+              "queryRef": "Patterns.Lift",
+              "nativeQueryRef": "Lift"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Patterns"
+                  }
+                },
+                "Property": "Lift"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

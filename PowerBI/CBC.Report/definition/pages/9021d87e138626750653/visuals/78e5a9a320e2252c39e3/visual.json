@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "78e5a9a320e2252c39e3",
+  "position": {
+    "x": 30,
+    "y": 646,
+    "width": 1220,
+    "height": 70,
+    "z": 3,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "The majority model makes no positive calls, so its precision is undefined and displayed as zero. Both fitted models make 165 errors.",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#3E5766",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "d98342e74c3e5ac5ab67",
+  "position": {
+    "x": 32,
+    "y": 140,
+    "width": 593,
+    "height": 295,
+    "z": 4,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ClassifierResults"
+                    }
+                  },
+                  "Property": "Model"
+                }
+              },
+              "queryRef": "ClassifierResults.Model",
+              "nativeQueryRef": "Model"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ClassifierResults"
+                    }
+                  },
+                  "Property": "Low flags found"
+                }
+              },
+              "queryRef": "ClassifierResults.Low flags found",
+              "nativeQueryRef": "Low flags found"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ClassifierResults"
+                  }
+                },
+                "Property": "Low flags found"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

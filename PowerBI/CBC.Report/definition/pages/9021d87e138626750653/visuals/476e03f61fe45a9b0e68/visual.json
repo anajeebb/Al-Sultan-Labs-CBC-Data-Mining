@@ -1,0 +1,164 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "476e03f61fe45a9b0e68",
+  "position": {
+    "x": 180,
+    "y": 455,
+    "width": 945,
+    "height": 180,
+    "z": 6,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ClassifierResults"
+                    }
+                  },
+                  "Property": "Model"
+                }
+              },
+              "queryRef": "ClassifierResults.Model",
+              "nativeQueryRef": "Model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ClassifierResults"
+                    }
+                  },
+                  "Property": "Balanced accuracy"
+                }
+              },
+              "queryRef": "ClassifierResults.Balanced accuracy",
+              "nativeQueryRef": "Balanced accuracy"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ClassifierResults"
+                    }
+                  },
+                  "Property": "Precision"
+                }
+              },
+              "queryRef": "ClassifierResults.Precision",
+              "nativeQueryRef": "Precision"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ClassifierResults"
+                    }
+                  },
+                  "Property": "Recall"
+                }
+              },
+              "queryRef": "ClassifierResults.Recall",
+              "nativeQueryRef": "Recall"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ClassifierResults"
+                    }
+                  },
+                  "Property": "TN"
+                }
+              },
+              "queryRef": "ClassifierResults.TN",
+              "nativeQueryRef": "TN"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ClassifierResults"
+                    }
+                  },
+                  "Property": "FP"
+                }
+              },
+              "queryRef": "ClassifierResults.FP",
+              "nativeQueryRef": "FP"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ClassifierResults"
+                    }
+                  },
+                  "Property": "FN"
+                }
+              },
+              "queryRef": "ClassifierResults.FN",
+              "nativeQueryRef": "FN"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ClassifierResults"
+                    }
+                  },
+                  "Property": "TP"
+                }
+              },
+              "queryRef": "ClassifierResults.TP",
+              "nativeQueryRef": "TP"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

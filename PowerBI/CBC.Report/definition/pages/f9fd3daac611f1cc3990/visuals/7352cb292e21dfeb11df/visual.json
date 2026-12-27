@@ -1,0 +1,73 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "7352cb292e21dfeb11df",
+  "position": {
+    "x": 680,
+    "y": 140,
+    "width": 570,
+    "height": 310,
+    "z": 5,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Workload"
+                    }
+                  },
+                  "Property": "Flags per visit"
+                }
+              },
+              "queryRef": "Workload.Flags per visit",
+              "nativeQueryRef": "Flags per visit"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Workload"
+                    }
+                  },
+                  "Property": "Visit count"
+                }
+              },
+              "queryRef": "Workload.Visit count",
+              "nativeQueryRef": "Visit count"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Workload"
+                  }
+                },
+                "Property": "Visit count"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

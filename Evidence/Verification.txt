@@ -1,0 +1,16 @@
+PASS  independent whole-visit selection and PID count
+PASS  restricted review queue reconciles to source
+PASS  usable results after quality exclusions
+PASS  independent set intersections reproduce every association metric
+PASS  model eligibility and class counts
+PASS  all fold totals, overlap checks, confusion matrices and pooled metrics
+PASS  sequential error-free notebook outputs
+PASS  notebook output scan for long identifiers and local paths
+PASS  CBC.pbix archive integrity
+PASS  PBIX model, 3 pages and 18 visual containers
+PASS  CBC_Defense.pptx archive integrity
+PASS  12 slides with notes and two embedded chart workbooks
+PASS  CBC_Report.docx archive integrity
+PASS  all 13 template headings and confirmed author details
+PASS  aggregate-only PBIP definitions
+All verification checks completed.

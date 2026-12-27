@@ -1,0 +1,9 @@
+# Allow only reviewed source and documentation at the Submission root.
+*
+!/.gitignore
+!/README.md
+!/Rubric_Checklist.md
+!/requirements.txt
+!/Al_Sultan_Labs_Graduation_Project.ipynb
+!/build_powerbi.py
+!/verify_submission.py

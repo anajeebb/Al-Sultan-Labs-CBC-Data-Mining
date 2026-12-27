@@ -1,0 +1,289 @@
+{
+  "name": "CBC",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Patterns",
+        "columns": [
+          {
+            "name": "Rule",
+            "dataType": "string",
+            "sourceColumn": "Rule",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Joint",
+            "dataType": "int64",
+            "sourceColumn": "Joint",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Base A",
+            "dataType": "int64",
+            "sourceColumn": "Base A",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Base B",
+            "dataType": "int64",
+            "sourceColumn": "Base B",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Support",
+            "dataType": "double",
+            "sourceColumn": "Support",
+            "summarizeBy": "none",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Confidence",
+            "dataType": "double",
+            "sourceColumn": "Confidence",
+            "summarizeBy": "none",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Lift",
+            "dataType": "double",
+            "sourceColumn": "Lift",
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Patterns",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Table.FromRows({",
+                "{\"Neutrophils L → Lymphocytes H\", 100, 107, 211, 0.0576036866, 0.9345794393, 7.6892412632},",
+                "{\"Hb L → PCV L\", 240, 256, 262, 0.1382488479, 0.9375, 6.2118320611},",
+                "{\"PCV L → Hb L\", 240, 262, 256, 0.1382488479, 0.9160305344, 6.2118320611},",
+                "{\"RBC L → PCV L\", 137, 178, 262, 0.0789170507, 0.7696629213, 5.0997512651},",
+                "{\"RBC L → Hb L\", 129, 178, 256, 0.0743087558, 0.7247191011, 4.9145014045},",
+                "{\"MCV L → MCH L\", 267, 278, 391, 0.1538018433, 0.9604316547, 4.2642182929},",
+                "{\"MCH L → MCV L\", 267, 391, 278, 0.1538018433, 0.6828644501, 4.2642182929},",
+                "{\"RDW H → MCH L\", 183, 262, 391, 0.1054147465, 0.6984732824, 3.101149919},",
+                "{\"Hb L → MCH L\", 170, 256, 391, 0.0979262673, 0.6640625, 2.9483695652},",
+                "{\"Lymphocytes L → Neutrophils H\", 223, 229, 579, 0.1284562212, 0.9737991266, 2.9197155161},",
+                "{\"PCV L → MCH L\", 162, 262, 391, 0.0933179724, 0.6183206107, 2.7452802561},",
+                "{\"WBC H → Neutrophils Count H\", 176, 182, 690, 0.1013824885, 0.967032967, 2.4329988852},",
+                "{\"Lymphocytes L → Neutrophils Count H\", 198, 229, 690, 0.1140552995, 0.864628821, 2.1753559901},",
+                "{\"WBC H → Neutrophils H\", 130, 182, 579, 0.0748847926, 0.7142857143, 2.1416234888},",
+                "{\"Neutrophils H → Neutrophils Count H\", 450, 579, 690, 0.2592165899, 0.7772020725, 1.9553953593},",
+                "{\"Neutrophils Count H → Neutrophils H\", 450, 690, 579, 0.2592165899, 0.652173913, 1.9553953593},",
+                "{\"Eosinophils L → Neutrophils Count H\", 288, 474, 690, 0.1658986175, 0.6075949367, 1.5286736379}",
+                "}, {\"Rule\", \"Joint\", \"Base A\", \"Base B\", \"Support\", \"Confidence\", \"Lift\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Rule\", type text}, {\"Joint\", Int64.Type}, {\"Base A\", Int64.Type}, {\"Base B\", Int64.Type}, {\"Support\", type number}, {\"Confidence\", type number}, {\"Lift\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Rule lift",
+            "expression": "MAX('Patterns'[Lift])",
+            "formatString": "0.00"
+          }
+        ]
+      },
+      {
+        "name": "ClassifierResults",
+        "columns": [
+          {
+            "name": "Model",
+            "dataType": "string",
+            "sourceColumn": "Model",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Balanced accuracy",
+            "dataType": "double",
+            "sourceColumn": "Balanced accuracy",
+            "summarizeBy": "none",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Precision",
+            "dataType": "double",
+            "sourceColumn": "Precision",
+            "summarizeBy": "none",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Recall",
+            "dataType": "double",
+            "sourceColumn": "Recall",
+            "summarizeBy": "none",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "TN",
+            "dataType": "int64",
+            "sourceColumn": "TN",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "FP",
+            "dataType": "int64",
+            "sourceColumn": "FP",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "FN",
+            "dataType": "int64",
+            "sourceColumn": "FN",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "TP",
+            "dataType": "int64",
+            "sourceColumn": "TP",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ClassifierResults",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Table.FromRows({",
+                "{\"Majority\", 0.5, 0.0, 0.0, 1460, 0, 250, 0},",
+                "{\"Logistic regression\", 0.905369863, 0.6151761518, 0.908, 1318, 142, 23, 227},",
+                "{\"Decision tree\", 0.9070273973, 0.6145552561, 0.912, 1317, 143, 22, 228}",
+                "}, {\"Model\", \"Balanced accuracy\", \"Precision\", \"Recall\", \"TN\", \"FP\", \"FN\", \"TP\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Model\", type text}, {\"Balanced accuracy\", type number}, {\"Precision\", type number}, {\"Recall\", type number}, {\"TN\", Int64.Type}, {\"FP\", Int64.Type}, {\"FN\", Int64.Type}, {\"TP\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Low flags found",
+            "expression": "SUM('ClassifierResults'[TP])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Low flags missed",
+            "expression": "SUM('ClassifierResults'[FN])",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "Exceptions",
+        "columns": [
+          {
+            "name": "Review reason",
+            "dataType": "string",
+            "sourceColumn": "Review reason",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Visits",
+            "dataType": "int64",
+            "sourceColumn": "Visits",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Exceptions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Table.FromRows({",
+                "{\"Repeated MCV with unavailable entry\", 9},",
+                "{\"Other unavailable entries\", 27},",
+                "{\"Missing common parameter\", 2}",
+                "}, {\"Review reason\", \"Visits\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Review reason\", type text}, {\"Visits\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Visits for review",
+            "expression": "SUM('Exceptions'[Visits])",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "Workload",
+        "columns": [
+          {
+            "name": "Flags per visit",
+            "dataType": "string",
+            "sourceColumn": "Flags per visit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Visits",
+            "dataType": "int64",
+            "sourceColumn": "Visits",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Workload",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Table.FromRows({",
+                "{\"No usable result\", 4},",
+                "{\"0\", 269},",
+                "{\"1–2\", 509},",
+                "{\"3–5\", 565},",
+                "{\"6+\", 389}",
+                "}, {\"Flags per visit\", \"Visits\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Flags per visit\", type text}, {\"Visits\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Visit count",
+            "expression": "SUM('Workload'[Visits])",
+            "formatString": "#,0"
+          }
+        ]
+      }
+    ]
+  }
+}
